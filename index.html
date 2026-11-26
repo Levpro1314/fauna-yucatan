@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fauna en Peligro de Extinción de Yucatán</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+margin:0;
+background:#f4f6f4;
+}
+
+header{
+background:#0b6b3a;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+#map{
+height:400px;
+margin:20px;
+border-radius:10px;
+}
+
+.card{
+background:white;
+margin:15px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🐆 Fauna en Peligro de Extinción de Yucatán</h1>
+<p>Abraham Rivas Levy - 6° Primaria</p>
+</header>
+
+<div id="map"></div>
+
+<div class="card">
+<h2>🐆 Jaguar</h2>
+<p>Habita las selvas de Yucatán.</p>
+</div>
+
+<div class="card">
+<h2>🦩 Flamenco del Caribe</h2>
+<p>Vive en Celestún y Ría Lagartos.</p>
+</div>
+
+<div class="card">
+<h2>🐢 Tortuga Carey</h2>
+<p>Especie marina protegida.</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">\</script>
+
+<script>
+
+var map = L.map('map').setView([20.97,-89.62],7);
+
+L.tileLayer(
+'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+maxZoom:18
+}
+).addTo(map);
+
+L.marker([20.86,-90.40])
+.addTo(map)
+.bindPopup("Celestún");
+
+L.marker([21.60,-88.15])
+.addTo(map)
+.bindPopup("Ría Lagartos");
+
+</script>
+
+</body>
+</html>
